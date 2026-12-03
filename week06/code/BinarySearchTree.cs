@@ -78,9 +78,17 @@ public class BinarySearchTree : IEnumerable<int>
         }
     }
 
+    // Problem 3
     private void TraverseBackward(Node? node, List<int> values)
     {
-        // TODO Problem 3
+        if (node is not null)
+        {
+            // This is the mirror image of TraverseForward: biggest values (right) first,
+            // then me, then the smaller values (left).
+            TraverseBackward(node.Right, values);
+            values.Add(node.Data);
+            TraverseBackward(node.Left, values);
+        }
     }
 
     /// <summary>

@@ -9,13 +9,16 @@ public class Node
         this.Data = data;
     }
 
+    // Problem 1
     public void Insert(int value)
     {
-        // TODO Start Problem 1
+        // If I've already got this value, there's nothing to do. Skipping it keeps the tree a set.
+        if (value == Data)
+            return;
 
         if (value < Data)
         {
-            // Insert to the left
+            // Smaller values belong on the left
             if (Left is null)
                 Left = new Node(value);
             else
@@ -23,7 +26,7 @@ public class Node
         }
         else
         {
-            // Insert to the right
+            // Anything bigger goes to the right
             if (Right is null)
                 Right = new Node(value);
             else
@@ -31,15 +34,28 @@ public class Node
         }
     }
 
+    // Problem 2
     public bool Contains(int value)
     {
-        // TODO Start Problem 2
-        return false;
+        // Found it!
+        if (value == Data)
+            return true;
+
+        // Otherwise I only need to look down the side where the value would live.
+        if (value < Data)
+            return Left is not null && Left.Contains(value);
+
+        return Right is not null && Right.Contains(value);
     }
 
+    // Problem 4
     public int GetHeight()
     {
-        // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+        // I count as 1, plus whichever of my subtrees is taller.
+        // A missing child has a height of 0.
+        int leftHeight = Left?.GetHeight() ?? 0;
+        int rightHeight = Right?.GetHeight() ?? 0;
+
+        return 1 + Math.Max(leftHeight, rightHeight);
     }
 }
